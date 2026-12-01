@@ -155,7 +155,7 @@ final class Features
 
         $off = (array) get_option(self::OPTION, []);
         ?>
-        <div class="wrap haus-wp-setup">
+        <div class="wrap haus-wp-setup webien-site-features">
 
             <div class="haus-wp-setup-header">
                 <div class="haus-wp-setup-header__inner">

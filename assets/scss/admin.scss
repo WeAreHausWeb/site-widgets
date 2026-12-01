@@ -2,3 +2,13 @@
 @import "mixins";
 
 // Admin styles
+
+// Site features
+//
+// haus-wp-setups egen skärm har en flikrad under rubriken, och det är den som ger
+// luften ner till headerns underkant. Den här skärmen har inga flikar, så texten
+// ligger annars dikt an mot kanten. Scopad till vår egen wrapper-klass: regeln kan
+// inte nå haus-wp-setups skärmar, och utan det pluginet finns ingen header att röra.
+.webien-site-features .haus-wp-setup-header__inner {
+  padding-bottom: 28px;
+}
