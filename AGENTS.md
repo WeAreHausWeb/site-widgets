@@ -87,7 +87,8 @@ This repo is the only source of a site's own code. The rules below apply to peop
 - **Roll back** with `haus_site.py rollback --task <id>` (a revert commit, published the same way).
 - **Features:** one folder per feature in `src/<Feature>/`, registered once in `index.php` with
   `Features::add('<slug>', '<Title>', fn () => ..., '<what it does>')`. Slugs are lowercase. The boot
-  callback only adds hooks. Every feature can be switched off in Settings > Site features.
+  callback only adds hooks. Every feature can be switched off under Haus > Site features (Settings >
+  Site features when haus-wp-setup is not installed).
 - **Public names are permanent:** widget names (`get_name()`), shortcodes, dynamic tags, option names,
   CSS classes and hooks are stored in the database and markup. Never rename one; add a new one.
 - **Guard dependencies:** wrap calls into other plugins (ACF, Elementor Pro, Webien Suite, Haus MCP Manager)

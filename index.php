@@ -3,7 +3,7 @@
  * Plugin Name: Site widgets
  * Plugin URI: https://plugins.webien.io
  * Author: Webien
- * Description: Site specific widgets and features. Managed in the site's own repo and deployed from it; see Settings > Site features.
+ * Description: Site specific widgets and features. Managed in the site's own repo and deployed from it; see Haus > Site features.
  * Standard: haus-wp-protocol
  * Author URI: https://plugins.webien.io
  */
@@ -27,7 +27,7 @@ use Webien\Site\Core\Features;
  * Features
  *
  * Every feature in src/<Feature>/ is registered here, once, with Features::add(). It then shows
- * in Settings > Site features, where it can be switched off without deleting anything. The same
+ * under Haus > Site features, where it can be switched off without deleting anything. The same
  * structure applies whether a developer or Claude writes the code, and code reaches the site only
  * through this repo's deploy (never by editing files on the server).
  *
