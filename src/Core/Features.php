@@ -154,8 +154,16 @@ final class Features
         }
 
         $off = (array) get_option(self::OPTION, []);
+
+        // Without haus-wp-setup there is no stylesheet behind the haus-* class names, so the page
+        // borrows WordPress's own: `postbox` for the box chrome, `notice` for the saved message.
+        // Core does the chrome, admin.css does the rhythm inside it. One markup, two skins.
+        $standalone = null === self::parentSlug();
+        $solo = static function (string $core) use ($standalone): string {
+            return $standalone ? ' ' . $core : '';
+        };
         ?>
-        <div class="wrap haus-wp-setup webien-site-features">
+        <div class="wrap haus-wp-setup webien-site-features<?php echo $standalone ? ' webien-site-features--standalone' : ''; ?>">
 
             <div class="haus-wp-setup-header">
                 <div class="haus-wp-setup-header__inner">
@@ -172,7 +180,7 @@ final class Features
                 <div class="haus-wp-setup-layout__main">
 
                     <?php if (isset($_GET['saved'])) : ?>
-                        <div class="haus-wp-setup-status is-success">
+                        <div class="haus-wp-setup-status is-success<?php echo $solo('notice notice-success inline'); ?>">
                             <p><?php echo esc_html__('Sparat.', 'webien'); ?></p>
                         </div>
                     <?php endif; ?>
@@ -181,7 +189,7 @@ final class Features
                         <?php wp_nonce_field('webien_site_features'); ?>
                         <input type="hidden" name="action" value="webien_site_features">
 
-                        <div class="haus-wp-setup-card">
+                        <div class="haus-wp-setup-card<?php echo $solo('postbox'); ?>">
                             <div class="haus-wp-setup-card__head">
                                 <h2><?php echo esc_html__('Funktioner', 'webien'); ?></h2>
                                 <p><?php echo esc_html__('En rad per mapp i src/.', 'webien'); ?></p>
