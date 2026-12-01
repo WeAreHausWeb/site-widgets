@@ -6,7 +6,7 @@ Mall för en sajts eget plugin. Varje sajt får ett eget repo, `WeAreHausWeb/<do
 Ingen kod skrivs direkt på servern, varken av utvecklare eller av Claude. Redaktörer publicerar via Claude med
 `haus_site.py publish`, och backar med `haus_site.py rollback` (se `AGENTS.md` och haus-wp-protocol).
 
-**Funktioner** registreras i `index.php` med `Features::add()` och kan slås av under *Inställningar › Site features*.
+**Funktioner** registreras i `index.php` med `Features::add()` och kan slås av under *Haus › Site features* — eller *Inställningar › Site features* på en sajt utan haus-wp-setup.
 
 #### För att komma igång, kör först:
 ```
