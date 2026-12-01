@@ -12,3 +12,110 @@
 .webien-site-features .haus-wp-setup-header__inner {
   padding-bottom: 28px;
 }
+
+// Site features utan haus-wp-setup
+//
+// Då finns inget stylesheet bakom haus-*-klasserna. Markupen är densamma; core ger
+// lådan (.postbox) och den här blocket ger rytmen inuti. Allt är scopat till
+// --standalone, så ingenting av det kan nå sidan när haus-wp-setup är på plats.
+.webien-site-features--standalone {
+
+  .haus-wp-setup-header__inner {
+    padding: 0;
+  }
+
+  .haus-wp-setup-header__copy {
+    h1 {
+      margin: 0;
+      padding: 0;
+      font-size: 23px;
+      font-weight: 400;
+      line-height: 1.3;
+    }
+
+    p {
+      max-width: 72ch;
+      margin: 6px 0 0;
+      color: #646970;
+    }
+  }
+
+  .haus-wp-setup-layout {
+    padding: 0;
+  }
+
+  .haus-wp-setup-layout__main {
+    max-width: 780px;
+    margin-top: 20px;
+  }
+
+  .haus-wp-setup-status {
+    margin: 0 0 16px;
+  }
+
+  .haus-wp-setup-card__head {
+    padding: 12px 16px;
+    border-bottom: 1px solid #c3c4c7;
+
+    h2 {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    p {
+      margin: 4px 0 0;
+      color: #646970;
+      font-size: 13px;
+    }
+  }
+
+  .haus-wp-setup-card__body {
+    padding: 0 16px;
+  }
+
+  .haus-wp-setup-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 14px 0;
+    border-bottom: 1px solid #f0f0f1;
+
+    &:last-child {
+      border-bottom: 0;
+    }
+  }
+
+  .haus-wp-setup-row__title {
+    display: block;
+    font-weight: 600;
+  }
+
+  .haus-wp-setup-row__description {
+    margin: 4px 0 0;
+    color: #646970;
+    font-size: 13px;
+  }
+
+  .haus-wp-setup-card__foot {
+    padding: 12px 16px;
+    border-top: 1px solid #c3c4c7;
+    background: #f6f7f7;
+  }
+
+  // Reglaget är en bild som bara finns i haus-wp-setups CSS. Här är kryssrutan
+  // kryssrutan, så den tomma spåret-spanen ska inte ta plats.
+  .haus-wp-setup-switch__track {
+    display: none;
+  }
+
+  .haus-wp-setup-switch__control {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .haus-wp-setup-switch__control input[type="checkbox"] {
+    margin: 0;
+  }
+}
