@@ -52,6 +52,7 @@ final class Features
             // Priority 11: haus-wp-setup registers its own menu at the default 10, so by now the
             // parent exists. At 10 the two would race and the submenu would sometimes be dropped.
             add_action('admin_menu', [self::class, 'menu'], 11);
+            add_action('admin_menu', [self::class, 'renameParentBacklink'], 12);
             add_action('admin_post_webien_site_features', [self::class, 'save']);
         }
     }
@@ -108,6 +109,43 @@ final class Features
 
         add_submenu_page($parent, $title, $title, 'manage_options', self::PAGE, [self::class, 'render']);
     }
+
+    /**
+     * Name the back-link WordPress puts above this page.
+     *
+     * The moment anything adds a submenu to a top-level menu, WordPress copies that menu's own
+     * title into the first submenu slot (wp-admin/includes/plugin.php, in add_submenu_page).
+     * haus-wp-setup had no submenus until this plugin added one, so the copy is this plugin's
+     * side effect to clean up: "Haus > Haus > Site features" reads as a glitch.
+     *
+     * Only `$submenu` is touched, never `$menu`, so the top-level item keeps its own name. And
+     * only while the first item is still that verbatim copy — the day haus-wp-setup registers a
+     * first item with a label of its own, this leaves it alone.
+     */
+    public static function renameParentBacklink(): void
+    {
+        global $menu, $submenu;
+
+        $parent = self::parentSlug();
+
+        if (null === $parent || empty($submenu[$parent][0])) {
+            return;
+        }
+
+        $first = $submenu[$parent][0];
+
+        if (($first[2] ?? null) !== $parent) {
+            return;
+        }
+
+        foreach ((array) $menu as $item) {
+            if (($item[2] ?? null) === $parent && ($item[0] ?? null) === ($first[0] ?? null)) {
+                $submenu[$parent][0][0] = __('Haus setup', 'webien');
+                return;
+            }
+        }
+    }
+
 
     public static function render(): void
     {
